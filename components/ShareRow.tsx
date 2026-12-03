@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Props = {
   title: string;
@@ -10,10 +10,18 @@ type Props = {
 export default function ShareRow({ title, slug }: Props) {
   const [copied, setCopied] = useState(false);
 
-  const getUrl = useCallback(() => {
-    if (typeof window === "undefined") return `/blog/${slug}`;
-    return new URL(`/blog/${slug}`, window.location.origin).toString();
-  }, [slug]);
+  // These share hrefs are built during the server render, where window is
+  // undefined. Returning a relative path there meant X and LinkedIn received
+  // "/blog/<slug>" with no host, so every shared link was broken. Use the
+  // site's absolute URL for the server pass, then the real origin on mount.
+  const SITE_URL = "https://knowyourgenes.ai";
+  const [origin, setOrigin] = useState<string | null>(null);
+  useEffect(() => setOrigin(window.location.origin), []);
+
+  const getUrl = useCallback(
+    () => new URL(`/blog/${slug}`, origin ?? SITE_URL).toString(),
+    [slug, origin],
+  );
 
   const onCopy = async () => {
     try {

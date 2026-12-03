@@ -59,7 +59,6 @@ export default function Homepage({ posts, featuredPost, initialCategory = "All" 
     if (!isFiltered) return;
     const id = requestAnimationFrame(() => scrollToHead());
     return () => cancelAnimationFrame(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isFiltered]);
 
   // Below 1024px: docked filter bar at the viewport bottom. Hidden at the very
@@ -242,22 +241,12 @@ export default function Homepage({ posts, featuredPost, initialCategory = "All" 
               <div className="text-[clamp(24px,2.4vw,32px)] font-semibold tracking-[-0.018em] text-(--ink-1)">
                 The journal is empty.
               </div>
+              {/* This empty state is public. It previously explained the CMS
+                  and linked to /studio, which pointed visitors at the admin
+                  login. Editors can bookmark /studio themselves. */}
               <p className="max-w-[460px] text-base leading-[1.6] text-(--ink-3)">
-                Once you publish your first article in Sanity Studio, it will appear here
-                automatically with the same look you see on the cards.
+                New articles are on the way. Check back shortly.
               </p>
-              <a href="/studio" className="btn btn--primary mt-2">
-                Open Sanity Studio
-                <svg
-                  className="ico"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
             </div>
           </div>
         </section>
