@@ -19,6 +19,7 @@ const hind = Hind({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://knowyourgenes.ai"),
   title: "knowyourgenes.ai · Health Decoded · Genomic wellness journal",
   description:
     "The official genomic wellness journal of knowyourgenes.ai - bite-sized, science-grounded reads on how your DNA shapes nutrition, fitness, recovery, and preventive care. Written for Indian biology.",
